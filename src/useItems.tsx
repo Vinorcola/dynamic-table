@@ -95,7 +95,7 @@ function resolveInternalValue<Item extends BaseItem>(
         column: column.id,
         loading: false,
         raw: value,
-        search: resolveSearchableValue(value, column.dictionary),
+        search: resolveSearchableValue(value, column.id, column.dictionary),
         sort: resolveSortableValue(value, column.dictionary),
         display,
     }
@@ -105,15 +105,19 @@ const ARBITRARY_SEARCH_SEPARATOR = "#|!$#" // To avoid searching text across sev
 //                                         // this arbitrary (unlikely searched by users) text.
 function resolveSearchableValue<Value extends Primitive>(
     value: Value | Value[] | null,
+    columnId: string,
     dictionary: Dictionary<Value> | undefined,
 ): string | null {
     return Array.isArray(value)
-        ? value.map((value) => resolveSearchableSingleValue(value, dictionary)).join(ARBITRARY_SEARCH_SEPARATOR)
-        : resolveSearchableSingleValue(value, dictionary)
+        ? value
+            .map((value) => resolveSearchableSingleValue(value, columnId, dictionary))
+            .join(ARBITRARY_SEARCH_SEPARATOR)
+        : resolveSearchableSingleValue(value, columnId, dictionary)
 }
 
 function resolveSearchableSingleValue<Value extends Primitive>(
     value: Value | null,
+    columnId: string,
     dictionary: Dictionary<Value> | undefined,
 ): string | null {
     if (dictionary !== undefined) {
@@ -133,7 +137,15 @@ function resolveSearchableSingleValue<Value extends Primitive>(
         return `${value}`
     }
 
-    return extractSearchableText(value)
+    try {
+        return extractSearchableText(value)
+    } catch (error) {
+        console.error(
+            `Unable to extract searchable text for value \`${JSON.stringify(value)}\` of column "${columnId}".`,
+        )
+
+        return null
+    }
 }
 
 function resolveSortableValue<Value extends Primitive>(
