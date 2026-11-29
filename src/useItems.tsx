@@ -110,8 +110,8 @@ function resolveSearchableValue<Value extends Primitive>(
 ): string | null {
     return Array.isArray(value)
         ? value
-            .map((value) => resolveSearchableSingleValue(value, columnId, dictionary))
-            .join(ARBITRARY_SEARCH_SEPARATOR)
+              .map((value) => resolveSearchableSingleValue(value, columnId, dictionary))
+              .join(ARBITRARY_SEARCH_SEPARATOR)
         : resolveSearchableSingleValue(value, columnId, dictionary)
 }
 
