@@ -112,7 +112,11 @@ export function ColumnsPopup<Item extends BaseItem>(props: ColumnsPopupProps<Ite
 }
 
 export function Table(props: Props) {
-    return <table className="table table-pin-rows">{props.children}</table>
+    return (
+        <div className="overflow-y-auto">
+            <table className="table table-pin-rows">{props.children}</table>
+        </div>
+    )
 }
 
 export function HeaderContainer(props: Props) {
@@ -376,14 +380,10 @@ export interface FooterContainerProps {
 
 export function FooterContainer(props: FooterContainerProps) {
     return (
-        <tfoot>
-            <tr className="bg-transparent">
-                <td className="relative py-0! px-16 h-9 text-center" colSpan={props.totalColums}>
-                    {props.pageSelector}
-                    {props.itemsPerPageSelector}
-                </td>
-            </tr>
-        </tfoot>
+        <div className="relative px-16 h-9 text-center">
+            {props.pageSelector}
+            {props.itemsPerPageSelector}
+        </div>
     )
 }
 

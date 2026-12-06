@@ -162,23 +162,23 @@ export default function DynamicTable<Item extends BaseItem>(props: Props<Item>) 
                             </DynamicTable.Line>
                         ))}
                     </DynamicTable.BodyContainer>
-                    <DynamicTable.FooterContainer
-                        totalColums={displayedColumns.length}
-                        pageSelector={
-                            <DynamicTable.PageSelector
-                                totalPages={totalPages}
-                                currentPage={currentPage}
-                                onCurrentPageChange={onCurrentPageChange}
-                            />
-                        }
-                        itemsPerPageSelector={
-                            <DynamicTable.ItemsPerPageSelector
-                                itemsPerPage={itemsPerPage}
-                                onItemsPerPageChange={onItemsPerPageChange}
-                            />
-                        }
-                    />
                 </DynamicTable.Table>
+                <DynamicTable.FooterContainer
+                    totalColums={displayedColumns.length}
+                    pageSelector={
+                        <DynamicTable.PageSelector
+                            totalPages={totalPages}
+                            currentPage={currentPage}
+                            onCurrentPageChange={onCurrentPageChange}
+                        />
+                    }
+                    itemsPerPageSelector={
+                        <DynamicTable.ItemsPerPageSelector
+                            itemsPerPage={itemsPerPage}
+                            onItemsPerPageChange={onItemsPerPageChange}
+                        />
+                    }
+                />
             </DynamicTable.TableContainer>
         </UniquePopupProvider>
     )
