@@ -26,7 +26,7 @@ export interface Props {
 }
 
 export function TableContainer(props: Props) {
-    return <div>{props.children}</div>
+    return <div className="w-full">{props.children}</div>
 }
 
 export interface ControllerButtonsGroupProps {
